@@ -11,6 +11,23 @@ visitor can put it in.
 ![Five worked components from the skill: a tilt card, a liquid WebGL button, a snapping rail, a dust field and rising text](docs/demo.png)
 <sub>The five worked components that ship with the skill, running from the skill's own code. The button is mid-hover.</sub>
 
+## Run the playground app
+
+This fork adds a playground web app in `app/`: the five components in their own source files,
+with a dev server that reloads as you edit. You need [Node.js](https://nodejs.org) 20 or newer.
+
+```
+npm install
+npm run dev       # opens the playground at http://localhost:5173
+npm run build     # type-checks, then writes the finished site to dist/app
+```
+
+- `app/src/components/`: the five components (tilt card, liquid button, snapping rail, dust field, rising text)
+- `app/src/lib/`: the shared helpers they use (frame loop, springs, pointer, WebGL, canvas, snapping)
+- `app/src/App.tsx`: the playground page itself
+
+The skill's own copies stay in `skills/scrolltide-components/patterns/`, so editing the app doesn't change the skill.
+
 ## What Claude does with it
 
 1. **Names the interaction** in one sentence, and the states it needs: rest, hover, press, focus.

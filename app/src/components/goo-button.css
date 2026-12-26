@@ -1,0 +1,47 @@
+/* src/components/goo-button.css */
+.gb {
+  --gb-bleed: 14px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gb-ink, #07080a);
+  font: 500 15px/1 var(--gb-font, inherit);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* The canvas is larger than the button so the drop can leave its edge. */
+.gb__gl {
+  position: absolute;
+  inset: calc(var(--gb-bleed) * -1);
+  z-index: -1;
+  width: calc(100% + var(--gb-bleed) * 2);
+  height: calc(100% + var(--gb-bleed) * 2);
+  pointer-events: none;
+}
+
+.gb--flat {
+  background: var(--gb-fill, #8bf3e6);
+}
+
+.gb--flat .gb__gl {
+  display: none;
+}
+
+.gb:focus-visible {
+  outline: 2px solid var(--gb-ring, #46b7ff);
+  outline-offset: 4px;
+}
+
+.gb:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

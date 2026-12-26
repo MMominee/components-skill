@@ -1,0 +1,43 @@
+/* src/components/rise-text.css */
+.rt {
+  --rt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The readable copy: present for screen readers and translation, invisible on screen. */
+.rt__read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Words never break in the middle. */
+.rt__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rt__char {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 0.55em;
+  transition:
+    opacity 600ms var(--rt-ease),
+    translate 700ms var(--rt-ease);
+  transition-delay: calc(var(--i) * var(--rt-step, 22ms));
+}
+
+.rt--in .rt__char {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt__char {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
