@@ -1,7 +1,7 @@
 {
-  "name": "scrolltide-components-skill",
+  "name": "components-playground",
   "private": true,
-  "description": "Maintainer tooling for the Scrolltide Components Claude skill. Skill users need none of this.",
+  "description": "Components Playground: a web app to try, tune and copy interactive React components, plus the Claude skill they come from.",
   "type": "module",
   "scripts": {
     "dev": "vite --config app/vite.config.ts",
