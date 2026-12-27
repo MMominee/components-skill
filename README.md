@@ -7,7 +7,8 @@
 The site's home page is now a youth soccer team site, built to replace TeamSnap for one team.
 
 - **Public pages:** home, team rules (league rules, player and parent expectations, what to bring),
-  a searchable drill library and printable 90-minute practice plans with a time check.
+  a searchable drill library where every drill has an animated pitch diagram and an "In a match"
+  scene, and printable 90-minute practice plans with a time check.
 - **Team area (private):** schedule with RSVPs (going, maybe, not going), snack and job sign-ups,
   add-to-calendar files, news posts with an "Email families" button, roster, attendance with a
   season summary, and a families list only the coach sees. Families sign in with a link sent to
@@ -24,6 +25,10 @@ Where things live:
 - `app/src/site/data/drills.json`: the drills, in the same format as the Java
   soccer-practice-planner's `data/drills.json`, so either app can use the file.
 - `app/src/site/data/plans.ts`: the practice plans.
+- `app/src/site/anim/scenes.ts`: the animated pitch diagrams, a drill scene and an "In a match" scene for
+  every drill. Each step lists where players and the ball are, in yards, plus one coaching point.
+- `app/src/site/data/videos.ts`: coaching videos the coach has watched and approved, by drill. YouTube
+  videos load only after a tap, from YouTube's no-cookie address.
 - `app/src/site/store/`: the team area's data, from Supabase or the sample store.
 
 The components playground below is still on the site, under **Components playground** in the footer

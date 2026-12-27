@@ -8,7 +8,7 @@ import { GEAR, TEAM } from '../team';
 const CARDS = [
   { path: 'team', label: 'For families', title: 'Schedule and RSVPs', body: 'See practices and games, say who is coming, sign up for snacks and read team news. Sign in with your email.' },
   { path: 'plans', label: 'For players', title: `${PLANS.length} practice plans`, body: 'What we work on at practice, drill by drill, with the coaching points.' },
-  { path: 'drills', label: 'At home', title: `${DRILLS.length} drills`, body: 'Search the drill library by topic, part of practice or number of players.' },
+  { path: 'drills', label: 'At home', title: `${DRILLS.length} drills`, body: 'Animated drills you can play step by step, each with the match moment it trains.' },
   { path: 'rules', label: 'Before the season', title: 'Team rules', body: 'League rules, what we expect from players and parents, and what to bring.' },
 ];
 
