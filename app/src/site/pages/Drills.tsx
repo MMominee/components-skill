@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { DrillCard } from '../../components/DrillCard';
 import { DRILLS, PHASES, PHASE_LABEL, TOPICS, filterDrills, plansUsing, type Drill, type DrillFilter, type Phase } from '../data/drills';
+import { SCENES } from '../anim/scenes';
 import { href } from '../router';
 
 export function drillDescription(d: Drill): string {
@@ -17,7 +18,7 @@ export function Drills() {
     <div className="site-page">
       <p className="site-eyebrow">Drill library</p>
       <h1>Drills</h1>
-      <p className="site-lede">Every drill used in our practice plans. Tap one to see how it runs and what to focus on.</p>
+      <p className="site-lede">Every drill used in our practice plans. Tap one to see how it runs, or open it to watch it move and see where it shows up in a match.</p>
 
       <form className="site-filters" role="search" onSubmit={(e) => e.preventDefault()}>
         <label>
@@ -75,6 +76,9 @@ export function Drills() {
                 coachingPoints={d.coachingPoints}
                 videoUrl={d.videoUrl || undefined}
               />
+              <p className="site-used">
+                <a href={href('drills', d.id)}>{SCENES[d.id] ? 'Watch the animation and see it in a match' : 'Open the drill'}</a>
+              </p>
               {used.length > 0 && (
                 <p className="site-used">
                   Used in:{' '}

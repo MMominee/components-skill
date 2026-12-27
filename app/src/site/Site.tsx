@@ -1,4 +1,5 @@
 import { Playground } from '../Playground';
+import { DrillDetail } from './pages/DrillDetail';
 import { Drills } from './pages/Drills';
 import { Home } from './pages/Home';
 import { PlanDetail, Plans } from './pages/Plans';
@@ -32,7 +33,7 @@ export function Site() {
       body = sub ? <PlanDetail id={sub} /> : <Plans />;
       break;
     case 'drills':
-      body = <Drills />;
+      body = sub ? <DrillDetail id={sub} /> : <Drills />;
       break;
     case 'rules':
       body = <Rules />;

@@ -95,6 +95,9 @@ export function PlanDetail({ id }: { id: string }) {
                       {start}–{clock}′
                     </span>
                     <div>
+                      <a className="site-watch" href={href('drills', d.id)}>
+                        ▶ Watch it
+                      </a>
                       <DrillCard
                         name={d.name}
                         minutes={a.minutes}
