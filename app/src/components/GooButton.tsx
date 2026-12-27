@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ButtonHTMLAttributes } from 'react';
 import { mountGL, readColor, type GLMount } from '../lib/gl';
 import { watchReducedMotion } from '../lib/loop';
 import { localPoint } from '../lib/pointer';
-import { HOUSE, SNAPPY, Spring } from '../lib/spring';
+import { HOUSE, SNAPPY, Spring, type SpringConfig } from '../lib/spring';
 import { useLoop } from '../lib/useLoop';
 import './goo-button.css';
 
@@ -46,7 +46,12 @@ void main() {
   color = vec4(c * fill, fill);                // premultiplied
 }`;
 
-export function GooButton({ children, className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) {
+export interface GooButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** How the fill follows the pointer and fades on hover. Defaults to the house spring (170 / 20). */
+  spring?: SpringConfig;
+}
+
+export function GooButton({ children, className, spring = HOUSE, ...rest }: GooButtonProps) {
   const button = useRef<HTMLButtonElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const gl = useRef<GLMount | null>(null);
@@ -67,6 +72,11 @@ export function GooButton({ children, className, ...rest }: ButtonHTMLAttributes
     gl.current?.render(0);
     return moving;
   });
+
+  useEffect(() => {
+    const s = m.current;
+    s.px.config = s.py.config = s.hover.config = spring;
+  }, [spring]);
 
   useEffect(() => watchReducedMotion((r) => (m.current.still = r)), []);
 

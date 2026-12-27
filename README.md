@@ -24,7 +24,8 @@ npm run build     # type-checks, then writes the finished site to dist/app
 
 - `app/src/components/`: the five components (tilt card, liquid button, snapping rail, dust field, rising text)
 - `app/src/lib/`: the shared helpers they use (frame loop, springs, pointer, WebGL, canvas, snapping)
-- `app/src/App.tsx`: the playground page itself
+- `app/src/App.tsx`: the playground page: spring presets and sliders, per-component settings, a reduced-motion switch
+- `app/src/CopyCodeButton.tsx`: copies a component with its stylesheet and every helper it needs, plus a usage line with your settings
 
 The skill's own copies stay in `skills/scrolltide-components/patterns/`, so editing the app doesn't change the skill.
 

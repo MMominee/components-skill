@@ -2,7 +2,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { canHover, watchReducedMotion } from '../lib/loop';
 import { localPoint } from '../lib/pointer';
-import { HOUSE, Spring } from '../lib/spring';
+import { HOUSE, Spring, type SpringConfig } from '../lib/spring';
 import { useLoop } from '../lib/useLoop';
 import './tilt-card.css';
 
@@ -10,9 +10,11 @@ export interface TiltCardProps {
   children: ReactNode;
   /** Largest tilt, in degrees, at the card's edge. */
   maxTilt?: number;
+  /** How the tilt follows the pointer. Defaults to the house spring (170 / 20). */
+  spring?: SpringConfig;
 }
 
-export function TiltCard({ children, maxTilt = 10 }: TiltCardProps) {
+export function TiltCard({ children, maxTilt = 10, spring = HOUSE }: TiltCardProps) {
   const root = useRef<HTMLDivElement>(null);
   const motion = useRef({
     rx: new Spring(0, HOUSE),
@@ -35,6 +37,11 @@ export function TiltCard({ children, maxTilt = 10 }: TiltCardProps) {
     el.style.setProperty('--tc-gy', `${m.gy.toFixed(1)}%`);
     return moving;
   });
+
+  useEffect(() => {
+    const m = motion.current;
+    m.rx.config = m.ry.config = m.glow.config = spring;
+  }, [spring]);
 
   useEffect(() => watchReducedMotion((reduced) => (motion.current.still = reduced)), []);
 

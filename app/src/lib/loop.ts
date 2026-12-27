@@ -72,13 +72,31 @@ export function createLoop(el: Element, tick: Tick, maxDt = 1 / 20): Loop {
   };
 }
 
+/* Playground override: forces reduced motion on or off, whatever the device setting says. */
+let forcedReduced: boolean | null = null;
+const overrideListeners = new Set<() => void>();
+
+/** Forces reduced motion on (true) or off (false), or follows the device again (null). */
+export function setReducedMotionOverride(value: boolean | null) {
+  forcedReduced = value;
+  if (typeof document !== 'undefined') {
+    if (value === null) delete document.documentElement.dataset.reducedMotion;
+    else document.documentElement.dataset.reducedMotion = value ? 'reduce' : 'no-preference';
+  }
+  overrideListeners.forEach((fn) => fn());
+}
+
 /** Calls back now, and again whenever the visitor's reduced-motion setting changes. */
 export function watchReducedMotion(cb: (reduced: boolean) => void): () => void {
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const on = () => cb(mq.matches);
+  const on = () => cb(forcedReduced ?? mq.matches);
   on();
   mq.addEventListener('change', on);
-  return () => mq.removeEventListener('change', on);
+  overrideListeners.add(on);
+  return () => {
+    mq.removeEventListener('change', on);
+    overrideListeners.delete(on);
+  };
 }
 
 /** True for a mouse or trackpad. Touch screens report no hover, so hover effects stay off there. */

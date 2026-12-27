@@ -110,3 +110,144 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Playground controls ---------- */
+
+.demo__under {
+  margin-top: 10px;
+}
+
+.pg-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+  padding: 22px;
+  border-radius: 28px;
+  background: #0b0d10;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.pg-panel__group {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.pg-panel__title {
+  margin: 0;
+  font: 13px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #46b7ff;
+}
+
+.pg-panel__note,
+.pg-panel__readout {
+  margin: 0;
+  color: #9aa2ad;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.pg-panel__readout {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.pg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-chip {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  color: #f3f5f8;
+  font: 500 14px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.pg-chip:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.pg-chip[aria-pressed='true'] {
+  background: #46b7ff;
+  color: #07080a;
+}
+
+.pg-chip:focus-visible,
+.pg-toggle input:focus-visible {
+  outline: 2px solid #46b7ff;
+  outline-offset: 3px;
+}
+
+.pg-slider {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.pg-slider__head {
+  display: flex;
+  justify-content: space-between;
+  color: #c9ced6;
+}
+
+.pg-slider output {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: #f3f5f8;
+}
+
+.pg-slider input {
+  width: 100%;
+  min-height: 28px;
+  accent-color: #46b7ff;
+}
+
+.pg-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pg-toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: #46b7ff;
+}
+
+.pg-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pg-copy__name {
+  font: 13px/1 'JetBrains Mono', ui-monospace, monospace;
+  color: #9aa2ad;
+}
+
+.pg-copy__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 720px) {
+  .pg-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+}

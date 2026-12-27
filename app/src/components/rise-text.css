@@ -41,3 +41,10 @@
     transition: none;
   }
 }
+
+/* The playground's reduced-motion switch sets this on <html>. */
+:root[data-reduced-motion='reduce'] .rt__char {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { watchReducedMotion } from '../lib/loop';
 import { VelocityTracker } from '../lib/pointer';
 import { nearestStop, project, rubberBand } from '../lib/snap';
-import { HOUSE, Spring } from '../lib/spring';
+import { HOUSE, Spring, type SpringConfig } from '../lib/spring';
 import { useLoop } from '../lib/useLoop';
 import './snap-rail.css';
 
@@ -16,9 +16,11 @@ export interface SnapRailProps {
   slides: Slide[];
   /** What the carousel is, for screen readers: "Case studies". */
   label: string;
+  /** How the rail settles on a slide. Defaults to the house spring (170 / 20). */
+  spring?: SpringConfig;
 }
 
-export function SnapRail({ slides, label }: SnapRailProps) {
+export function SnapRail({ slides, label, spring = HOUSE }: SnapRailProps) {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -48,6 +50,10 @@ export function SnapRail({ slides, label }: SnapRailProps) {
     if (st.still) st.x.jump();
     wake();
   };
+
+  useEffect(() => {
+    s.current.x.config = spring;
+  }, [spring]);
 
   useEffect(() => watchReducedMotion((r) => (s.current.still = r)), []);
 
