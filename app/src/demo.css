@@ -251,3 +251,36 @@ body {
     padding: 18px;
   }
 }
+
+/* ---------- Soccer planner section ---------- */
+
+.pg-section {
+  margin-top: 56px;
+}
+
+.pg-section__title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+.pg-section__note {
+  margin: 0 0 22px;
+  color: #9aa2ad;
+  line-height: 1.5;
+}
+
+.pg-roster {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #0b0d10;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.pg-roster__count {
+  margin: 4px 0 0;
+  color: #9aa2ad;
+  font: 13px/1.4 'JetBrains Mono', ui-monospace, monospace;
+}

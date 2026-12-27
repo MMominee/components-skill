@@ -4,7 +4,7 @@
 
 **Live site:** https://mmominee.github.io/components-skill/
 
-Five components that react the moment you touch them, built with springs, pointer physics, canvas
+Seven components that react the moment you touch them, built with springs, pointer physics, canvas
 and WebGL instead of plain CSS transitions. The playground lets you change how each one moves and
 copy a working version with your settings into your own React project.
 
@@ -15,6 +15,13 @@ copy a working version with your settings into your own React project.
 - **Snapping carousel:** drag, fling and snap between slides, with keyboard support.
 - **Dust field:** a canvas of drifting particles that move out of the pointer's way.
 - **Rising headline:** letters that rise in one after another and stay readable to screen readers.
+
+**For the soccer practice planner**
+
+- **Drill card:** a drill from the library (name, minutes, focus, age group) whose details and
+  coaching points spring open when tapped, with an optional video link.
+- **Attendance toggle:** present, late or absent for one player, with a marker that springs to the
+  choice and full keyboard support (arrow keys, like any radio group).
 
 **Controls**
 
@@ -51,7 +58,7 @@ Every push to `main` or `playground-app` rebuilds the site and publishes it to G
 
 | Folder | What's there |
 |---|---|
-| `app/src/components/` | The five components and their stylesheets |
+| `app/src/components/` | The components and their stylesheets |
 | `app/src/lib/` | Shared helpers: frame loop, springs, pointer, WebGL, canvas, snapping |
 | `app/src/App.tsx` | The playground page and its controls |
 | `app/src/CopyCodeButton.tsx` | Builds the code that Copy code puts on your clipboard |

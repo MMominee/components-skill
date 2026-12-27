@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AttendanceToggle, type AttendanceStatus } from './components/AttendanceToggle';
+import { DrillCard } from './components/DrillCard';
 import { DustField } from './components/DustField';
 import { GooButton } from './components/GooButton';
 import { RiseText } from './components/RiseText';
@@ -22,6 +24,22 @@ const PRESETS: { name: string; config: SpringConfig }[] = [
   { name: 'Soft', config: SOFT },
   { name: 'Wobbly', config: WOBBLY },
 ];
+
+const ROSTER = [
+  { name: 'Ava', number: 4 },
+  { name: 'Leo', number: 7 },
+  { name: 'Maya', number: 9 },
+  { name: 'Sam', number: 12 },
+];
+
+const DRILL = {
+  name: 'Rondo 4v1',
+  minutes: 12,
+  focus: 'Passing',
+  ageGroup: 'U10',
+  description: 'Four players keep the ball in a 10 by 10 yard square while one defender tries to win it. Swap the defender after a win or every 60 seconds.',
+  coachingPoints: ['Open your body to see two passing options', 'Pass to the far foot', 'Move after every pass'],
+};
 
 const HEADLINE = 'Components that answer when you touch them';
 
@@ -65,6 +83,10 @@ export function App() {
   const [stagger, setStagger] = useState(22);
   const [replay, setReplay] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const [attendance, setAttendance] = useState<Record<string, AttendanceStatus>>(() =>
+    Object.fromEntries(ROSTER.map((p) => [p.name, 'present' as AttendanceStatus])),
+  );
+  const counts = (['present', 'late', 'absent'] as const).map((k) => Object.values(attendance).filter((v) => v === k).length);
 
   const spring = useMemo<SpringConfig>(() => ({ stiffness, damping }), [stiffness, damping]);
   const ratio = dampingRatio(spring);
@@ -175,6 +197,50 @@ export function App() {
           </div>
           <div className="demo__under">
             <CopyCodeButton component="DustField" usage={`<DustField density={${density}} />`} />
+          </div>
+        </div>
+      </section>
+
+      <section className="pg-section" aria-labelledby="pg-soccer">
+        <h2 id="pg-soccer" className="pg-section__title">
+          Soccer planner
+        </h2>
+        <p className="pg-section__note">Built for the soccer practice planner. They use the same spring as the components above.</p>
+        <div className="demo__grid">
+          <div className="demo__cell">
+            <div data-component="drill-card">
+              <DrillCard {...DRILL} spring={spring} />
+            </div>
+            <div className="demo__under">
+              <CopyCodeButton
+                component="DrillCard"
+                usage={`<DrillCard name="Rondo 4v1" minutes={12} focus="Passing" ageGroup="U10" description="…" coachingPoints={[…]} ${springProp} />`}
+              />
+            </div>
+          </div>
+
+          <div className="demo__cell">
+            <div className="pg-roster" data-component="attendance-toggle">
+              {ROSTER.map((p) => (
+                <AttendanceToggle
+                  key={p.name}
+                  name={p.name}
+                  number={p.number}
+                  value={attendance[p.name]}
+                  onChange={(v) => setAttendance((a) => ({ ...a, [p.name]: v }))}
+                  spring={spring}
+                />
+              ))}
+              <p className="pg-roster__count" aria-live="polite">
+                {counts[0]} present, {counts[1]} late, {counts[2]} absent
+              </p>
+            </div>
+            <div className="demo__under">
+              <CopyCodeButton
+                component="AttendanceToggle"
+                usage={`<AttendanceToggle name="Ava" number={4} value={status} onChange={setStatus} ${springProp} />`}
+              />
+            </div>
           </div>
         </div>
       </section>
