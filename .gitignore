@@ -4,3 +4,4 @@ dist/
 .test-run.log
 component-shots/
 .DS_Store
+.env.local

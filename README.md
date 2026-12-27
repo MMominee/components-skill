@@ -1,8 +1,37 @@
-# Components Playground
-
-**A web playground for interactive UI components: try them, tune them, copy their code.**
+# Team 625 site and Components Playground
 
 **Live site:** https://mmominee.github.io/components-skill/
+
+## Team site
+
+The site's home page is now a youth soccer team site, built to replace TeamSnap for one team.
+
+- **Public pages:** home, team rules (league rules, player and parent expectations, what to bring),
+  a searchable drill library and printable 90-minute practice plans with a time check.
+- **Team area (private):** schedule with RSVPs (going, maybe, not going), snack and job sign-ups,
+  add-to-calendar files, news posts with an "Email families" button, roster, attendance with a
+  season summary, and a families list only the coach sees. Families sign in with a link sent to
+  their email.
+
+Nothing private is in this repository or on the public pages. Until the Supabase project is set up,
+the team area runs on made-up sample data kept in the visitor's own browser.
+[`supabase/SETUP.md`](supabase/SETUP.md) has the setup steps, and
+[`supabase/schema.sql`](supabase/schema.sql) has the database and the rules for who sees what.
+
+Where things live:
+
+- `app/src/site/team.ts`: team name, season and rules text. Change it each season.
+- `app/src/site/data/drills.json`: the drills, in the same format as the Java
+  soccer-practice-planner's `data/drills.json`, so either app can use the file.
+- `app/src/site/data/plans.ts`: the practice plans.
+- `app/src/site/store/`: the team area's data, from Supabase or the sample store.
+
+The components playground below is still on the site, under **Components playground** in the footer
+(`#/playground`).
+
+## Components Playground
+
+**A web playground for interactive UI components: try them, tune them, copy their code.**
 
 Seven components that react the moment you touch them, built with springs, pointer physics, canvas
 and WebGL instead of plain CSS transitions. The playground lets you change how each one moves and

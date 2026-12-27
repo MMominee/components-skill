@@ -75,7 +75,7 @@ function Slider({ label, value, min, max, step = 1, unit = '', onChange }: Slide
   );
 }
 
-export function App() {
+export function Playground() {
   const [stiffness, setStiffness] = useState(HOUSE.stiffness);
   const [damping, setDamping] = useState(HOUSE.damping);
   const [maxTilt, setMaxTilt] = useState(10);
@@ -102,7 +102,7 @@ export function App() {
   };
 
   return (
-    <main className="demo">
+    <div className="demo">
       <header className="demo__head">
         <p className="demo__eyebrow">Components playground</p>
         <div data-component="rise-text">
@@ -244,6 +244,6 @@ export function App() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
