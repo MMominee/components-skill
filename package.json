@@ -12,6 +12,7 @@
     "pack": "node tools/check.mjs && node tools/pack.mjs"
   },
   "devDependencies": {
+    "@supabase/supabase-js": "2.121.0",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "esbuild": "0.25.12",

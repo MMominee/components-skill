@@ -1,4 +1,4 @@
-# Builds the playground app (app/) and publishes it to the gh-pages branch on every push.
+# Builds the team site and playground (app/) and publishes it to the gh-pages branch on every push.
 # GitHub Pages serves that branch once Settings > Pages > Source is "Deploy from a branch: gh-pages".
 name: Publish playground to gh-pages
 
@@ -27,6 +27,11 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - run: npm run build
+        env:
+          # Repository variables (Settings > Secrets and variables > Actions > Variables).
+          # Empty until the Supabase project exists; the Team page then runs on sample data.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - name: Push the built site to gh-pages
         run: |
           cd dist/app
