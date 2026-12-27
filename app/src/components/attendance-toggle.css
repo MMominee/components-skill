@@ -1,0 +1,99 @@
+/* src/components/attendance-toggle.css */
+.at {
+  --at-x: 0;
+  --at-tone: var(--at-present, #3ccf8e);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  width: 100%;
+  isolation: isolate;
+  color: var(--at-ink, #f3f5f8);
+  font-family: var(--at-font, inherit);
+}
+
+.at[data-status='late'] {
+  --at-tone: var(--at-late, #f5b84b);
+}
+
+.at[data-status='absent'] {
+  --at-tone: var(--at-absent, #ff6b6b);
+}
+
+.at__player {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.at__number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.07);
+  font: 600 14px/1 var(--at-mono, ui-monospace, monospace);
+}
+
+.at__name {
+  font-weight: 500;
+}
+
+.at__track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 300px);
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--at-surface, #15171c);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.at__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 999px;
+  background: var(--at-tone);
+  translate: calc(var(--at-x) * 100%) 0;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.at__option {
+  position: relative;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--at-muted, #c9ced6);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.at__option[aria-checked='true'] {
+  color: var(--at-on-tone, #07080a);
+}
+
+.at__option:focus-visible {
+  outline: 2px solid var(--at-ring, #46b7ff);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at__thumb,
+  .at__option {
+    transition: none;
+  }
+}

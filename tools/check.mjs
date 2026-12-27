@@ -2,8 +2,8 @@
 //
 // - SKILL.md frontmatter is valid for Claude Code and claude.ai uploads.
 // - Every file the skill's documents point at exists, and every script parses.
-// - The manifests agree: plugin name, the shared Scrolltide marketplace (all five skills), the README's
-//   install lines and the campaign tags on Scrolltide links.
+// - The manifests agree: plugin name, this fork's marketplace, the README's install lines, and the
+//   credit and copyright notice the MIT License requires.
 // - Nothing borrowed and nothing personal: no other product's name or host anywhere in the repo, and
 //   nothing that ties this account to a person (usernames, personal email, local paths).
 // - A bundled library (AI Studio and Sections have one) matches tools/library.lock.json byte for byte.
@@ -65,18 +65,17 @@ for (const script of walk(join(skillDir, 'scripts')).filter((f) => f.endsWith('.
 const plugin = JSON.parse(read(join(root, '.claude-plugin', 'plugin.json')));
 const market = JSON.parse(read(join(root, '.claude-plugin', 'marketplace.json')));
 if (plugin.name !== PLUGIN) fail(`plugin.json name is "${plugin.name}", not "${PLUGIN}"`);
-if (market.name !== 'scrolltide') fail('marketplace.json must be the shared "scrolltide" marketplace');
-for (const [name, repo] of [['ai-studio', 'ai-studio-skill'], ['components', 'components-skill'], ['shaders', 'shaders-skill'], ['sections', 'sections-skill'], ['ui', 'ui-skill']]) {
-  const entry = market.plugins?.find((p) => p.name === name);
-  if (!entry) fail(`marketplace.json is missing ${name}`);
-  else if (entry.source?.source !== 'github' || entry.source?.repo !== `scrolltide/${repo}`) fail(`marketplace.json: ${name} should come from github scrolltide/${repo}`);
+if (market.name !== 'mmominee') fail('marketplace.json must be the "mmominee" marketplace');
+{
+  const entry = market.plugins?.find((p) => p.name === PLUGIN);
+  if (!entry) fail(`marketplace.json is missing ${PLUGIN}`);
+  else if (entry.source?.source !== 'github' || entry.source?.repo !== `MMominee/${REPO}`) fail(`marketplace.json: ${PLUGIN} should come from github MMominee/${REPO}`);
 }
 const readme = read(join(root, 'README.md'));
-if (!readme.includes(`/plugin install ${PLUGIN}@scrolltide`)) fail(`README lacks "/plugin install ${PLUGIN}@scrolltide"`);
-if (!readme.includes(`/plugin marketplace add scrolltide/${REPO}`)) fail(`README lacks "/plugin marketplace add scrolltide/${REPO}"`);
-for (const [, url] of [...skillMd.matchAll(/\((https:\/\/www\.scrolltide\.co[^)]*)\)/g), ...readme.matchAll(/\((https:\/\/www\.scrolltide\.co[^)]*)\)/g)]) {
-  if (!url.includes(`utm_campaign=${CAMPAIGN}`)) fail(`a Scrolltide link has no utm_campaign=${CAMPAIGN}: ${url}`);
-}
+if (!readme.includes(`/plugin install ${PLUGIN}@mmominee`)) fail(`README lacks "/plugin install ${PLUGIN}@mmominee"`);
+if (!readme.includes(`/plugin marketplace add MMominee/${REPO}`)) fail(`README lacks "/plugin marketplace add MMominee/${REPO}"`);
+if (!/MIT/.test(readme) || !readme.includes('scrolltide/components-skill')) fail('README must keep the credit to the original MIT project');
+if (!read(join(root, 'LICENSE')).includes('Copyright (c) 2026 Scrolltide')) fail('LICENSE lost the original copyright notice');
 
 // --- nothing borrowed, nothing personal
 const self = fileURLToPath(import.meta.url);

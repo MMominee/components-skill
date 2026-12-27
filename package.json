@@ -1,9 +1,12 @@
 {
-  "name": "scrolltide-components-skill",
+  "name": "components-playground",
   "private": true,
-  "description": "Maintainer tooling for the Scrolltide Components Claude skill. Skill users need none of this.",
+  "description": "Components Playground: a web app to try, tune and copy interactive React components, plus the Claude skill they come from.",
   "type": "module",
   "scripts": {
+    "dev": "vite --config app/vite.config.ts",
+    "build": "tsc --noEmit -p app/tsconfig.json && vite build --config app/vite.config.ts",
+    "preview": "vite preview --config app/vite.config.ts",
     "check": "node tools/check.mjs",
     "test": "node tools/test-patterns.mjs",
     "pack": "node tools/check.mjs && node tools/pack.mjs"
@@ -15,6 +18,7 @@
     "playwright-core": "1.63.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
   }
 }

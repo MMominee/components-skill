@@ -1,0 +1,286 @@
+/* The demo stage only. Global rules are fine here; they would be a leak in a component's stylesheet. */
+html,
+body {
+  margin: 0;
+  background: #07080a;
+  color: #f3f5f8;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.demo {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 24px 120px;
+}
+
+.demo__head {
+  margin-bottom: 48px;
+}
+
+.demo__eyebrow {
+  margin: 0 0 14px;
+  font: 13px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa2ad;
+}
+
+.demo h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.demo__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.demo__cell {
+  min-width: 0;
+}
+
+.demo__cell--center {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  border-radius: 28px;
+  background: #0b0d10;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.demo__cell--wide {
+  grid-column: 1 / -1;
+}
+
+.demo__cell--field {
+  height: 280px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0b0d10;
+}
+
+.demo__label {
+  margin: 0 0 18px;
+  font: 13px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #46b7ff;
+}
+
+.demo__title {
+  margin: 0 0 10px;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+
+.demo__copy {
+  margin: 0 0 22px;
+  color: #9aa2ad;
+  line-height: 1.5;
+}
+
+.demo__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f3f5f8;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.demo__link:focus-visible {
+  outline: 2px solid #46b7ff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+  .demo__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Playground controls ---------- */
+
+.demo__under {
+  margin-top: 10px;
+}
+
+.pg-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+  padding: 22px;
+  border-radius: 28px;
+  background: #0b0d10;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.pg-panel__group {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.pg-panel__title {
+  margin: 0;
+  font: 13px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #46b7ff;
+}
+
+.pg-panel__note,
+.pg-panel__readout {
+  margin: 0;
+  color: #9aa2ad;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.pg-panel__readout {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.pg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-chip {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  color: #f3f5f8;
+  font: 500 14px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.pg-chip:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.pg-chip[aria-pressed='true'] {
+  background: #46b7ff;
+  color: #07080a;
+}
+
+.pg-chip:focus-visible,
+.pg-toggle input:focus-visible {
+  outline: 2px solid #46b7ff;
+  outline-offset: 3px;
+}
+
+.pg-slider {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.pg-slider__head {
+  display: flex;
+  justify-content: space-between;
+  color: #c9ced6;
+}
+
+.pg-slider output {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: #f3f5f8;
+}
+
+.pg-slider input {
+  width: 100%;
+  min-height: 28px;
+  accent-color: #46b7ff;
+}
+
+.pg-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pg-toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: #46b7ff;
+}
+
+.pg-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pg-copy__name {
+  font: 13px/1 'JetBrains Mono', ui-monospace, monospace;
+  color: #9aa2ad;
+}
+
+.pg-copy__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 720px) {
+  .pg-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+}
+
+/* ---------- Soccer planner section ---------- */
+
+.pg-section {
+  margin-top: 56px;
+}
+
+.pg-section__title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+.pg-section__note {
+  margin: 0 0 22px;
+  color: #9aa2ad;
+  line-height: 1.5;
+}
+
+.pg-roster {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #0b0d10;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.pg-roster__count {
+  margin: 4px 0 0;
+  color: #9aa2ad;
+  font: 13px/1.4 'JetBrains Mono', ui-monospace, monospace;
+}
